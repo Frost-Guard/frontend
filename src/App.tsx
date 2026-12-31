@@ -8,6 +8,7 @@ import Login from "./pages/Login";
 import Timeline from "./pages/Timeline.tsx";
 import Home from "./pages/Home";
 import { RequireAuth } from "./components/RequireAuth";
+import Profile from "./pages/Profile.tsx";
 
 const queryClient = new QueryClient();
 
@@ -64,7 +65,8 @@ export default function App() {
                      <Route element={<RequireAuth />}>
                        <Route path="/home" element={<Home />} />
                        <Route path="/timeline" element={<Timeline />} />
-                    {/*   <Route path="/cycles" element={<Cycles />} /> */}
+
+                       <Route path="/profile" element={<Profile />} />
                      </Route>
                 </Routes>
             </BrowserRouter>

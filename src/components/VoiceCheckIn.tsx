@@ -25,7 +25,7 @@ export function VoiceCheckIn({ onSaved }: { onSaved: () => void }) {
             setDraft(parsed);
             toast.success("Symptoms extracted");
         },
-        onError: () => toast.error("Could not parse voice note"),
+        onError: () => toast.error("Login to do check-in"),
     });
 
     const saveMutation = useMutation({

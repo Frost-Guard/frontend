@@ -21,7 +21,7 @@ export function Navbar({ onStart }: { onStart: () => void }) {
                     <a href="#timeline" className="hover:text-slate-900 transition-colors">Timeline</a>
                 </nav>
 
-                {/* Right actions */}
+
                 <div className="flex items-center gap-4">
                     <div className="hidden h-5 w-px bg-slate-200 sm:block" />
                     <Link
@@ -30,12 +30,13 @@ export function Navbar({ onStart }: { onStart: () => void }) {
                     >
                         Login
                     </Link>
-                    <button
-                        onClick={onStart}
-                        className="rounded-full border-2 border-slate-900 bg-gradient-to-r from-teal-600 to-sky-600 px-5 py-2 text-sm font-semibold text-white shadow-[3px_3px_0_#0f172a] -rotate-1 hover:rotate-0 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer"
-                    >
-                        Get Started
-                    </button>
+                   <Link to="/login"> <button
+                       onClick={onStart}
+                       className="rounded-full border-2 border-slate-900 bg-gradient-to-r
+                       from-teal-600 to-sky-600 px-5 py-2 text-sm font-semibold text-white shadow-[3px_3px_0_#0f172a] -rotate-1 hover:rotate-0 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer"
+                   >
+                       Get Started
+                   </button></Link>
                 </div>
             </div>
         </header>

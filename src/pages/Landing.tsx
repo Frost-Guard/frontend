@@ -1,5 +1,5 @@
 import { useRef } from "react";
-
+import { Link } from "react-router";
 import { ArrowUpRight, Mic } from "lucide-react";
     import { Navbar } from "../components/Header.tsx";
 import { VoiceCheckIn } from "../components/VoiceCheckIn";
@@ -35,7 +35,7 @@ export function Landing() {
 
     return (
         <div className="relative min-h-screen overflow-x-clip bg-slate-50 text-slate-900">
-            {/* Corner radial glows */}
+
             <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
                 <div className="absolute -top-32 -left-32 h-[28rem] w-[28rem] rounded-full bg-teal-300/30 blur-3xl" />
                 <div className="absolute top-1/3 -right-40 h-[30rem] w-[30rem] rounded-full bg-sky-300/30 blur-3xl" />
@@ -44,7 +44,7 @@ export function Landing() {
 
             <Navbar onStart={scrollToCheckIn} />
 
-            {/* Section 1: Hero */}
+
             <section className="relative bg-medical-cross bg-gradient-to-b from-sky-50/70 via-white/60 to-white px-6 pb-12 pt-12">
                 <div className="pointer-events-none absolute inset-0 overflow-hidden">
                     <div className="absolute top-10 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-sky-200/25 blur-3xl" />
@@ -64,12 +64,14 @@ export function Landing() {
                         </p>
 
                         <div className="flex flex-wrap gap-3">
-                            <button
-                                onClick={scrollToCheckIn}
-                                className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-900 bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-[4px_4px_0_#0f172a] -rotate-1 hover:rotate-0 hover:bg-teal-800 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer"
-                            >
-                                <Mic className="h-4 w-4" /> Start Voice Check-In
-                            </button>
+                            <Link to="/login">
+                                <button
+                                    onClick={scrollToCheckIn}
+                                    className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-900 bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-[4px_4px_0_#0f172a] -rotate-1 hover:rotate-0 hover:bg-teal-800 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer"
+                                >
+                                    <Mic className="h-4 w-4" /> Start Voice Check-In
+                                </button>
+                            </Link>
                             <a
                                 href="#timeline"
                                 className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white/75 px-4 py-3 text-sm font-medium text-teal-700 backdrop-blur-sm hover:bg-white transition-colors"
@@ -89,12 +91,12 @@ export function Landing() {
                 </main>
             </section>
 
-            {/* Section 2: How it works (tighter spacing) */}
+
             <section id="how-it-works" className="border-y border-slate-200/70 bg-white bg-medical-grid py-4">
                 <FeatureCards />
             </section>
 
-            {/* Section 3: Sample Doctor Timeline */}
+
             <section id="timeline" className="bg-gradient-to-b from-teal-50/70 to-sky-50/40 px-6 py-12">
                 <div className="mx-auto max-w-6xl">
                     <div className="mb-4 flex items-center gap-2.5">
