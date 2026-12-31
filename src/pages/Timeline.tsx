@@ -1,14 +1,30 @@
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, Clock, Printer, Thermometer } from "lucide-react";
 import { Link } from "react-router";
+import { useMemo } from "react";
 import { api } from "../lib/api";
+
+
+type CycleItem={
+    id:string;
+    cycle_num:number;
+    drug_plan?:string;
+    started_on?:string;
+}
 
 type LogEntry = {
     id: string | number;
+    cycle_id?:string | null;
     voice_text: string;
     temp_c: number | null;
     symptoms: string[];
     red_flags: string[];
+    pain?:number|null;
+    energy?:number|null;
+    note?:string|null;
+    alert_msg?:string|null;
+    weather?:Record<string, unknown> | null;
+    logged_at?:string;
     created_at: string;
 };
 
@@ -44,8 +60,23 @@ export default function Timeline() {
     });
 
 
+    const {data:cycles = []} = useQuery({
+        queryKey:["cycles"],
+        queryFn:async () => {
+            const {data} = await api.get<CycleItem[]>("/cycles");
+            return data
+        },
+        enabled:navigator.onLine,
+    });
+
+    const cycleMap = useMemo(
+        () => new Map(cycles.map((c)=> [c.id, `Cycle ${c.cycle_num}`])),
+        [cycles]
+    )
+
     const grouped = logs.reduce<Record<string, LogEntry[]>>((acc, log) => {
-        const dateKey = new Date(log.created_at).toLocaleDateString(undefined, {
+        const timestamp = log.logged_at ?? log.created_at ?? "";
+        const dateKey = new Date(timestamp).toLocaleDateString(undefined, {
             weekday: "short",
             month: "short",
             day: "numeric",
@@ -58,7 +89,7 @@ export default function Timeline() {
     return (
         <div className="min-h-screen bg-slate-50 bg-medical-cross px-4 py-10">
             <div className="mx-auto max-w-4xl space-y-6">
-                {/* Header */}
+                
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
@@ -73,7 +104,7 @@ export default function Timeline() {
                         <button
                             type="button"
                             onClick={() => window.print()}
-                            className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-900 bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-[3px_3px_0_#0f172a] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer"
+                            className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-900 bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-[3px_3px_0_#0f172a] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer"
                         >
                             <Printer className="h-4 w-4" /> Print for Doctor
                         </button>
@@ -86,7 +117,7 @@ export default function Timeline() {
                     </div>
                 </div>
 
-                {/* States */}
+                
                 {isLoading && (
                     <div className="rounded-2xl border-2 border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
                         Loading your check-ins...
@@ -108,7 +139,7 @@ export default function Timeline() {
                     </div>
                 )}
 
-                {/* Grouped Entries */}
+              
                 {Object.entries(grouped).map(([date, entries]) => (
                     <div key={date} className="space-y-3">
                         <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -118,10 +149,13 @@ export default function Timeline() {
                             {entries.map((log) => {
                                 const status = getStatus(log);
                                 const Icon = status.icon;
-                                const time = new Date(log.created_at).toLocaleTimeString([], {
+                                const timestamp = log.logged_at ?? log.created_at ?? "";
+                                const time = new Date(timestamp).toLocaleTimeString([], {
                                     hour: "2-digit",
                                     minute: "2-digit",
                                 });
+                                const cycleLabel = log.cycle_id
+                                ? cycleMap.get(log.cycle_id) : null ;
 
                                 return (
                                     <div
@@ -131,7 +165,7 @@ export default function Timeline() {
                                         <div className="space-y-1.5">
                                             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
                                                 <span>{time}</span>
-                                                {log.temp_c !== null && (
+                                                {cycleLabel && (
                                                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-800">
                             <Thermometer className="h-3 w-3" /> {log.temp_c}°C
                           </span>
@@ -140,6 +174,13 @@ export default function Timeline() {
                                             <p className="text-sm font-medium text-slate-900">
                                                 {log.voice_text}
                                             </p>
+
+                                            {log.alert_msg && (
+                                                <p className="text-xs font-medium text-amber-800">{log.alert_msg}</p>
+                                            )}
+                                            {log.note &&(
+                                                <p className="text-xs text-slate-500">Note: {log.note}</p>
+                                            )}
                                             {log.symptoms?.length > 0 && (
                                                 <div className="flex flex-wrap gap-1.5 pt-1">
                                                     {log.symptoms.map((s) => (

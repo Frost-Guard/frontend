@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router";
+import { ChemoCycleCard } from "../components/ChemoCycleCard";
 import {
     Activity,
     ArrowLeft,
@@ -120,7 +121,7 @@ export default function Profile() {
             </div>
 
             <div className="mx-auto max-w-4xl space-y-6">
-                {/* Top bar */}
+               
                 <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/80 px-5 py-3 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-md">
                     <div className="flex items-center gap-3">
                         <Link
@@ -148,7 +149,7 @@ export default function Profile() {
                     </button>
                 </header>
 
-                {/* Glass outer frame */}
+              
                 <div className="rounded-3xl border border-white/80 bg-white/60 p-3 shadow-[0_12px_40px_rgba(15,23,42,0.08)] backdrop-blur-md sm:p-4">
                     <form
                         onSubmit={handleSubmit}
@@ -253,7 +254,7 @@ export default function Profile() {
                                     </div>
                                 </section>
 
-                                {/* Care team */}
+                               
                                 <section className="space-y-3.5 border-t border-slate-200 pt-5">
                                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-teal-800">
                                         <Users className="h-4 w-4" /> Care team
@@ -364,7 +365,7 @@ export default function Profile() {
                                     </div>
                                 </section>
 
-                                {/* Actions */}
+                               
                                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
                                     <button
                                         type="button"
@@ -386,7 +387,9 @@ export default function Profile() {
                             </>
                         )}
                     </form>
+              
                 </div>
+                <ChemoCycleCard/>
             </div>
         </div>
     );
