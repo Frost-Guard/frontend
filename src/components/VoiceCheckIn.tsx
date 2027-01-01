@@ -10,7 +10,7 @@ export function VoiceCheckIn({ onSaved }: { onSaved: () => void }) {
     const [transcript, setTranscript] = useState("I have chills and my forehead feels hot — 38.2°C.");
     const [draft, setDraft] = useState<VoiceDraft>({
         temp_c: 38.2,
-        symptoms: ["chills", "hot forehead"],
+        symptoms: ["chills", "fever"],
         red_flags: [],
         source: "gemini",
     });
@@ -64,7 +64,7 @@ export function VoiceCheckIn({ onSaved }: { onSaved: () => void }) {
                 }`}
             >
                 <Mic className={`h-5 w-5 ${parseMutation.isPending ? "animate-bounce" : ""}`} />
-                {parseMutation.isPending ? "Listening & Parsing..." : "Press to Speak / Parse"}
+                {parseMutation.isPending ? "Listening & Parsing..." : "Tap to Speak"}
             </button>
 
             <textarea
@@ -87,7 +87,7 @@ export function VoiceCheckIn({ onSaved }: { onSaved: () => void }) {
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-900">
                     <div className="flex items-start gap-2">
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                        <span>FEVER ALERT: Contact oncology team & notify caregiver.</span>
+                        <span>Call your care team or go to the hospital now.</span>
                     </div>
                     <a
                         href="tel:911"

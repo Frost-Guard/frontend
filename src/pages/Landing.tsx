@@ -57,10 +57,10 @@ export function Landing() {
               Designed for oncology patients with neuropathy & finger pain
             </span>
                         <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-                            REPORT SYMPTOMS BY SPEAKING.
+                            Speak Your Symptoms. Stay Safe this Winter
                         </h1>
                         <p className="max-w-lg text-slate-600">
-                            Tap one big button, speak naturally, and log symptoms without typing every check-in.
+                           Log how you feel by voice, get cold-weather tips and know when to call your care team.
                         </p>
 
                         <div className="flex flex-wrap gap-3">
