@@ -1,75 +1,60 @@
-1# React + TypeScript + Vite
+# ❄️ FrostGuard — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Smarter symptom tracking. Safer chemotherapy journeys.
 
-Currently, two official plugins are available:
+FrostGuard is an AI-powered, voice-first symptom tracking platform designed to support patients undergoing chemotherapy. It helps patients monitor their symptoms, track treatment progress, and stay informed about potential health concerns between hospital visits.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The frontend provides an intuitive interface where patients can submit voice-based check-ins, monitor their health records, track chemotherapy cycles, and receive personalized safety guidance.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Voice-First Symptom Check-ins:** Patients can naturally describe how they're feeling. AI processes their reports into structured health information, capturing symptoms, temperature, pain, and energy levels.
 
-## Expanding the ESLint configuration
+- **AI-Powered Symptom Analysis:** Identifies reported symptoms and flags potential concerns, providing appropriate guidance when attention is needed.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Personalized Safety Monitoring:** Supports individual fever thresholds and clinic contact details, with Clear, Watch, and Alert status indicators.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Chemotherapy Cycle Tracking:** Allows patients to add and track their active chemotherapy treatment plans, including cycle information, dates, and prescribed drug plans.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Health Timeline:** Organizes symptom reports, vital information, chemotherapy cycles, and safety guidance into an accessible health record.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Weather-Aware Cold Advisories:** Provides weather-based guidance to help patients prepare for colder conditions that may worsen treatment-related side effects.
 
-```
+- **Caregiver Notifications:** Supports automatic email notifications to designated caregivers when critical symptoms are reported.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Tech Stack
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Technology | Purpose |
+|---|---|
+| React | Frontend framework |
+| TypeScript | Type-safe development |
+| FastAPI | Backend API |
+| Python | Backend development |
+| Gemini AI | AI-powered symptom processing |
+| Supabase | Backend services and data management |
+| Open-Meteo API | Weather information |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 Project Structure
 
-```
+```text
+frostguard-frontend/
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   ├── hooks/
+│   ├── services/
+│   ├── types/
+│   ├── utils/
+│   │
+│   ├── App.tsx
+│   └── main.tsx
+│
+├── .env.example
+├── index.html
+├── package.json
+├── tsconfig.json
+└── README.md
