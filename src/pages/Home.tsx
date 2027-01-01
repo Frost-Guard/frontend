@@ -1,6 +1,7 @@
 import {useState, useRef, useEffect} from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
+import { WeatherCard } from "../components/WeatherCard";
 import {
     UserCog,
     Activity,
@@ -252,7 +253,7 @@ export default function Home() {
                         </Link>
                     </div>
                 </header>
-
+<WeatherCard city={user?.profile?.city}/>
 
                 <div className="grid gap-6 lg:grid-cols-12">
 

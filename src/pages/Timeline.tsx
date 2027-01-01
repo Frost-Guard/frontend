@@ -171,28 +171,75 @@ export default function Timeline() {
                           </span>
                                                 )}
                                             </div>
-                                            <p className="text-sm font-medium text-slate-900">
-                                                {log.voice_text}
-                                            </p>
+                                       <div className="mt-3 space-y-2.5 text-sm">
 
-                                            {log.alert_msg && (
-                                                <p className="text-xs font-medium text-amber-800">{log.alert_msg}</p>
-                                            )}
-                                            {log.note &&(
-                                                <p className="text-xs text-slate-500">Note: {log.note}</p>
-                                            )}
-                                            {log.symptoms?.length > 0 && (
-                                                <div className="flex flex-wrap gap-1.5 pt-1">
-                                                    {log.symptoms.map((s) => (
-                                                        <span
-                                                            key={s}
-                                                            className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-800"
-                                                        >
-                              {s}
-                            </span>
-                                                    ))}
-                                                </div>
-                                            )}
+  {log.voice_text && (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        You said
+      </p>
+      <p className="mt-0.5 italic text-slate-800">“{log.voice_text}”</p>
+    </div>
+  )}
+
+
+  {log.symptoms?.length > 0 && (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        Symptoms noted
+      </p>
+      <div className="mt-1 flex flex-wrap gap-1.5">
+        {log.symptoms.map((symptom: string, i: number) => (
+          <span
+            key={i}
+            className="inline-flex items-center rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-800"
+          >
+            {symptom}
+          </span>
+        ))}
+      </div>
+    </div>
+  )}
+
+
+  {log.red_flags?.length > 0 && (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wide text-red-600">
+        Warning signs
+      </p>
+      <div className="mt-1 flex flex-wrap gap-1.5">
+        {log.red_flags.map((flag: string, i: number) => (
+          <span
+            key={i}
+            className="inline-flex items-center rounded-md border border-red-300 bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700"
+          >
+            {flag}
+          </span>
+        ))}
+      </div>
+    </div>
+  )}
+
+
+  {log.alert_msg && (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
+        Advice given
+      </p>
+      <p className="mt-0.5 text-amber-900">{log.alert_msg}</p>
+    </div>
+  )}
+
+
+  {log.note && (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        Note
+      </p>
+      <p className="mt-0.5 text-slate-600">{log.note}</p>
+    </div>
+  )}
+</div>
                                         </div>
 
                                         <span

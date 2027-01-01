@@ -21,12 +21,12 @@ import { useMe } from "../lib/useMe";
 import * as React from "react";
 
 type ProfilePayload = {
-    full_name: string;
+    name: string |null;
     city: string;
     clinic_phone: string;
     caregiver_name: string;
     caregiver_email: string;
-    fever_alert_temp_c: number;
+    fever_alert_c: number;
 };
 
 const MAX_FEVER_ALERT_C = 38;
@@ -46,14 +46,15 @@ export default function Profile() {
 
     useEffect(() => {
         if (!me) return;
-        const profile = me as Record<string, unknown>;
-        setFullName(String(profile.full_name ?? ""));
+         const root = me as Record<string, unknown>;
+        const profile = (root.profile ?? root) as Record<string, unknown>;
+        setFullName(String(profile.name ?? profile.full_name ?? ""));
         setCity(String(profile.city ?? ""));
         setClinicPhone(String(profile.clinic_phone ?? ""));
         setCaregiverName(String(profile.caregiver_name ?? ""));
         setCaregiverEmail(String(profile.caregiver_email ?? ""));
 
-        const rawTemp = Number(profile.fever_alert_temp_c ?? MAX_FEVER_ALERT_C);
+        const rawTemp = Number(profile.fever_limit_c ?? profile.fever_alert_temp_c ?? MAX_FEVER_ALERT_C);
         const clamped = Number.isFinite(rawTemp)
             ? Math.min(MAX_FEVER_ALERT_C, Math.max(35, rawTemp))
             : MAX_FEVER_ALERT_C;
@@ -92,12 +93,12 @@ export default function Profile() {
         setFeverAlertTemp(String(safeTemp));
 
         saveMutation.mutate({
-            full_name: fullName.trim(),
+            name: fullName.trim() || null,
             city: city.trim(),
             clinic_phone: clinicPhone.trim(),
             caregiver_name: caregiverName.trim(),
             caregiver_email: caregiverEmail.trim(),
-            fever_alert_temp_c: safeTemp,
+            fever_alert_c: safeTemp,
         });
     };
 
@@ -181,7 +182,7 @@ export default function Profile() {
                             </div>
                         ) : (
                             <>
-                                {/* About you */}
+                                
                                 <section className="space-y-3.5">
                                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-teal-800">
                                         <User className="h-4 w-4" /> About you
@@ -326,7 +327,7 @@ export default function Profile() {
                                     </div>
 
                                     <p className="text-xs font-medium text-slate-500">
-                                        Email alerts are coming soon
+                                        Email alerts are sent automatically to your caregiver when your temperature exceeds the fever alert threshold.
                                     </p>
                                 </section>
 
